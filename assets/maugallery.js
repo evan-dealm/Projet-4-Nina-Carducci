@@ -37,7 +37,7 @@
         );
       }
 
-      $(this).fadeIn(500);
+      $(this).show();
     });
   };
   $.fn.mauGallery.defaults = {
@@ -116,11 +116,12 @@
     openLightBox(element, lightboxId) {
       const modal = $(`#${lightboxId}`);
       $.fn.mauGallery.methods.setLightboxImage(modal, element);
-      modal.modal("show");
+      bootstrap.Modal.getOrCreateInstance(modal[0]).show();
     },
     setLightboxImage(modal, image) {
       modal.data("currentImage", image[0]);
-      modal.find(".lightboxImage").attr("src", image.attr("src"));
+      const source = image.data("lightbox-src") || image.attr("src");
+      modal.find(".lightboxImage").attr("src", source);
     },
     moveInLightbox(modal, direction) {
       const gallery = modal.closest(".gallery");

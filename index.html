@@ -2,16 +2,13 @@
 <html>
 <head>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="./assets/bootstrap/bootstrap.css">
+	<link rel="stylesheet" href="./assets/bootstrap/bootstrap.min.css">
 	<link rel="stylesheet" href="./assets/style.css">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter&family=Spectral:ital,wght@0,400;1,300;1,400;1,800&display=swap" rel="stylesheet">
 	<meta charset="UTF-8">
-	<script src="./assets/bootstrap/bootstrap.bundle.js"></script>
-	<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-	<script src="./assets/maugallery.js"></script>
-	<script src="./assets/scripts.js"></script>
+	<script defer src="./assets/bootstrap/bootstrap.bundle.min.js"></script>
+	<script defer src="./assets/jquery-3.4.1.min.js"></script>
+	<script defer src="./assets/maugallery.js"></script>
+	<script defer src="./assets/scripts.js"></script>
 </head>
 <body>
 <div class="top-header">
@@ -22,7 +19,7 @@
 			<li><a href="#gallery">Galerie</a></li>
 			<li><a href="#services">Service</a></li>
 			<li><a href="#contact">Contact</a></li>
-			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank"><img src="assets/images/instagram.png" alt=""></a></li>
+			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank"><img src="assets/images/instagram.png" width="20" height="20" alt=""></a></li>
 		</ul>
 	</div>
 </div>
@@ -36,13 +33,22 @@
 		</div>
 		<div class="carousel-inner">
 			<div class="carousel-item active">
-				<img src="./assets/images/slider/ryoji-iwata-wUZjnOv7t0g-unsplash.jpg" class="d-block w-100" alt="...">
+				<img src="./assets/images/slider/passage-pieton-1440.webp" class="d-block w-100" alt="..."
+					srcset="./assets/images/slider/passage-pieton-640.webp 640w, ./assets/images/slider/passage-pieton-1024.webp 1024w, ./assets/images/slider/passage-pieton-1440.webp 1440w, ./assets/images/slider/passage-pieton-1920.webp 1920w"
+					sizes="(min-width: 1920px) 1920px, 100vw"
+					width="1440" height="666" fetchpriority="high">
 			</div>
 			<div class="carousel-item">
-				<img src="./assets/images/slider/nicholas-green-nPz8akkUmDI-unsplash.jpg" class="d-block w-100" alt="...">
+				<img src="./assets/images/slider/public-concert-1440.webp" class="d-block w-100" alt="..."
+					srcset="./assets/images/slider/public-concert-640.webp 640w, ./assets/images/slider/public-concert-1024.webp 1024w, ./assets/images/slider/public-concert-1440.webp 1440w, ./assets/images/slider/public-concert-1920.webp 1920w"
+					sizes="(min-width: 1920px) 1920px, 100vw"
+					width="1440" height="666" loading="lazy" fetchpriority="low" decoding="async">
 			</div>
 			<div class="carousel-item">
-				<img src="./assets/images/slider/edward-cisneros-3_h6-1NPDGw-unsplash.jpg" class="d-block w-100" alt="...">
+				<img src="./assets/images/slider/danse-maries-1440.webp" class="d-block w-100" alt="..."
+					srcset="./assets/images/slider/danse-maries-640.webp 640w, ./assets/images/slider/danse-maries-1024.webp 1024w, ./assets/images/slider/danse-maries-1440.webp 1440w, ./assets/images/slider/danse-maries-1920.webp 1920w"
+					sizes="(min-width: 1920px) 1920px, 100vw"
+					width="1440" height="666" loading="lazy" fetchpriority="low" decoding="async">
 			</div>
 		</div>
 		<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
@@ -57,7 +63,10 @@
 </div>
 <div id="about">
 	<div class="picture left">
-		<img src="./assets/images/nina.png">
+		<img src="./assets/images/nina-carducci-320.webp"
+			srcset="./assets/images/nina-carducci-320.webp 320w, ./assets/images/nina-carducci-640.webp 640w"
+			sizes="(max-width: 650px) 75vw, (max-width: 1000px) 50vw, 380px"
+			width="320" height="319" loading="lazy" decoding="async">
 	</div>
 	<div id="about-me">
 		<h3 class="about-me__title">A propos de moi</h3>
@@ -70,15 +79,51 @@
 	<h3 class="title">Portfolio</h3>
 	<div class="container py-3">
 		<div class="gallery" style="display: none">
-			<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/aaron-paul-wnX-fXzB6Cw-unsplash.jpg"/>
-			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/ali-morshedlou-WMD64tMfc4k-unsplash.jpg"/>
-			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/jason-goodman-tHO1_OuKbg0-unsplash.jpg"/>
-			<img data-gallery-tag="Mariages" class="gallery-item" src="./assets/images/gallery/mariage/hannah-busing-RvF2R_qMpRk-unsplash.jpg"/>
-			<img data-gallery-tag="Portrait" class="gallery-item" src="./assets/images/gallery/portraits/ade-tunji-rVkhWWZFAtQ-unsplash.jpg"/>
-			<img data-gallery-tag="Mariages" class="gallery-item" src="./assets/images/gallery/mariage/jakob-owens-SiniLJkXhMc-unsplash.jpg"/>
-			<img data-gallery-tag="Portrait" class="gallery-item" src="./assets/images/gallery/portraits/nino-van-prattenburg--443cl1uR_8-unsplash.jpg"/>
-			<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/austin-neill-hgO1wFPXl3I-unsplash.jpg"/>
-			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/mateus-campos-felipe-Fsgzm8N0hIY-unsplash.jpg"/>
+			<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/salle-concert-400.webp"
+				srcset="./assets/images/gallery/concerts/salle-concert-400.webp 400w, ./assets/images/gallery/concerts/salle-concert-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/concerts/salle-concert-1024.webp">
+			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/portrait-professionnel-400.webp"
+				srcset="./assets/images/gallery/entreprise/portrait-professionnel-400.webp 400w, ./assets/images/gallery/entreprise/portrait-professionnel-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/entreprise/portrait-professionnel-1024.webp">
+			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/reunion-equipe-400.webp"
+				srcset="./assets/images/gallery/entreprise/reunion-equipe-400.webp 400w, ./assets/images/gallery/entreprise/reunion-equipe-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/entreprise/reunion-equipe-1024.webp">
+			<img data-gallery-tag="Mariages" class="gallery-item" src="./assets/images/gallery/mariage/mains-des-maries-400.webp"
+				srcset="./assets/images/gallery/mariage/mains-des-maries-400.webp 400w, ./assets/images/gallery/mariage/mains-des-maries-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/mariage/mains-des-maries-1024.webp">
+			<img data-gallery-tag="Portrait" class="gallery-item" src="./assets/images/gallery/portraits/portrait-en-plein-air-400.webp"
+				srcset="./assets/images/gallery/portraits/portrait-en-plein-air-400.webp 400w, ./assets/images/gallery/portraits/portrait-en-plein-air-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/portraits/portrait-en-plein-air-1024.webp">
+			<img data-gallery-tag="Mariages" class="gallery-item" src="./assets/images/gallery/mariage/couple-sous-les-palmiers-400.webp"
+				srcset="./assets/images/gallery/mariage/couple-sous-les-palmiers-400.webp 400w, ./assets/images/gallery/mariage/couple-sous-les-palmiers-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/mariage/couple-sous-les-palmiers-1024.webp">
+			<img data-gallery-tag="Portrait" class="gallery-item" src="./assets/images/gallery/portraits/portrait-avec-lunettes-400.webp"
+				srcset="./assets/images/gallery/portraits/portrait-avec-lunettes-400.webp 400w, ./assets/images/gallery/portraits/portrait-avec-lunettes-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/portraits/portrait-avec-lunettes-1024.webp">
+			<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/artiste-sur-scene-400.webp"
+				srcset="./assets/images/gallery/concerts/artiste-sur-scene-400.webp 400w, ./assets/images/gallery/concerts/artiste-sur-scene-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/concerts/artiste-sur-scene-1024.webp">
+			<img data-gallery-tag="Entreprises" class="gallery-item" src="./assets/images/gallery/entreprise/collaboratrice-au-bureau-400.webp"
+				srcset="./assets/images/gallery/entreprise/collaboratrice-au-bureau-400.webp 400w, ./assets/images/gallery/entreprise/collaboratrice-au-bureau-800.webp 800w"
+				sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
+				width="400" height="400" loading="lazy" decoding="async"
+				data-lightbox-src="./assets/images/gallery/entreprise/collaboratrice-au-bureau-1024.webp">
 		</div>
 	</div>
 	<div class="quote">
@@ -150,7 +195,10 @@
 			</form>
 		</div>
 		<div class="picture right">
-			<img src="./assets/images/camera.png">
+			<img src="./assets/images/appareil-photo-320.webp"
+				srcset="./assets/images/appareil-photo-320.webp 320w, ./assets/images/appareil-photo-640.webp 640w"
+				sizes="(max-width: 650px) 75vw, (max-width: 1000px) 50vw, 380px"
+				width="320" height="319" loading="lazy" decoding="async">
 		</div>
 	</div>
 </div>
