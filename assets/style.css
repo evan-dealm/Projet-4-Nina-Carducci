@@ -116,13 +116,14 @@ body {
 	margin-bottom: 60px;
 	font-size: 30px;
 }
-.about-me__introduction {
+#about-me > .about-me__introduction {
 	font-family: 'Spectral', Georgia, serif;
 	font-weight: 800;
 	font-style: italic;
+	font-size: 1rem;
 	width: 60%;
 }
-#about-me p {
+#about-me > p {
 	width: 80%;
 	font-size: 14px;
 }
@@ -292,7 +293,8 @@ input[type="submit"] {
 		margin-top: 0;
 		margin-bottom: 1em;
 	}
-	#about-me h6, #about-me p {
+	#about-me > .about-me__introduction,
+	#about-me > p {
 		width: 100%;
 	}
 }
