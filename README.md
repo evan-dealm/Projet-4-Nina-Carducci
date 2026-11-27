@@ -10,6 +10,8 @@ Depuis la racine du dépôt, lancer `python -m http.server 5500`, puis ouvrir `h
 
 ## Vérifications
 
+Le [dossier Rapport](Rapport/README.md) réunit les livrables de chaque étape, le rapport d’intervention final avec le cahier de recette et les preuves d’audit.
+
 - [Audit initial](docs/audit-initial.md), [plan d’optimisation](docs/plan-optimisation.md) et [mesures de l’étape performances](docs/optimisations-performance.md).
 - Lighthouse en mode ordinateur après l’étape accessibilité : performances 99/100, accessibilité 100/100 et SEO 100/100. [Audit initial](docs/audits/lighthouse-01-initial.html) · [Audit après corrections](docs/audits/lighthouse-07-accessibilite.html)
 - WAVE détecte zéro erreur et zéro erreur de contraste, sur la page et avec la modale ouverte. [Capture initiale](docs/audits/wave-01-initial.png) · [Capture après corrections](docs/audits/wave-07-accessibilite.png)
