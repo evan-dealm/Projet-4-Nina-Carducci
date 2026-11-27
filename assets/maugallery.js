@@ -19,6 +19,9 @@
           $.fn.mauGallery.methods.responsiveImageItem($(this));
           $.fn.mauGallery.methods.moveItemInRowWrapper($(this));
           $.fn.mauGallery.methods.wrapItemInColumn($(this), options.columns);
+          if (options.lightBox && this.tagName === "IMG") {
+            $(this).wrap('<button type="button" class="gallery-trigger" aria-haspopup="dialog"></button>');
+          }
           var theTag = $(this).data("gallery-tag");
           if (
             options.showTags &&
@@ -37,7 +40,6 @@
         );
       }
 
-      $(this).show();
     });
   };
   $.fn.mauGallery.defaults = {
@@ -49,12 +51,8 @@
     navigation: true
   };
   $.fn.mauGallery.listeners = function(options) {
-    $(".gallery-item").on("click", function() {
-      if (options.lightBox && $(this).prop("tagName") === "IMG") {
-        $.fn.mauGallery.methods.openLightBox($(this), options.lightboxId);
-      } else {
-        return;
-      }
+    $(".gallery").on("click", ".gallery-trigger", function() {
+      $.fn.mauGallery.methods.openLightBox($(this).find(".gallery-item"), options.lightboxId, this);
     });
 
     $(".gallery").on("click", ".nav-link", $.fn.mauGallery.methods.filterByTag);
@@ -63,6 +61,13 @@
     });
     $(".gallery").on("click", ".mg-next", function() {
       $.fn.mauGallery.methods.moveInLightbox($(this).closest(".modal"), 1);
+    });
+    $(".gallery").on("keydown", ".modal", function(event) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const direction = event.key === "ArrowLeft" ? -1 : 1;
+        $.fn.mauGallery.methods.moveInLightbox($(this), direction);
+      }
     });
   };
   $.fn.mauGallery.methods = {
@@ -113,15 +118,18 @@
         element.addClass("img-fluid");
       }
     },
-    openLightBox(element, lightboxId) {
+    openLightBox(element, lightboxId, trigger) {
       const modal = $(`#${lightboxId}`);
       $.fn.mauGallery.methods.setLightboxImage(modal, element);
-      bootstrap.Modal.getOrCreateInstance(modal[0]).show();
+      modal.one("hidden.bs.modal", () => trigger.focus());
+      bootstrap.Modal.getOrCreateInstance(modal[0]).show(trigger);
     },
     setLightboxImage(modal, image) {
       modal.data("currentImage", image[0]);
       const source = image.data("lightbox-src") || image.attr("src");
-      modal.find(".lightboxImage").attr("src", source);
+      const description = image.attr("alt") || "";
+      modal.find(".lightboxImage").attr({ src: source, alt: description });
+      modal.find(".lightbox-announcement").text(description);
     },
     moveInLightbox(modal, direction) {
       const gallery = modal.closest(".gallery");
@@ -137,36 +145,43 @@
       $.fn.mauGallery.methods.setLightboxImage(modal, images.eq(next));
     },
     createLightBox(gallery, lightboxId, navigation) {
-      gallery.append(`<div class="modal fade" id="${
-        lightboxId ? lightboxId : "galleryLightbox"
-      }" tabindex="-1" role="dialog" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-body">
-                            ${
-                              navigation
-                                ? '<div class="mg-prev" style="cursor:pointer;position:absolute;top:50%;left:-15px;background:white;"><</div>'
-                                : '<span style="display:none;" />'
-                            }
-                            <img class="lightboxImage img-fluid" alt="Contenu de l'image affichée dans la modale au clique"/>
-                            ${
-                              navigation
-                                ? '<div class="mg-next" style="cursor:pointer;position:absolute;top:50%;right:-15px;background:white;}">></div>'
-                                : '<span style="display:none;" />'
-                            }
-                        </div>
-                    </div>
-                </div>
-            </div>`);
+      const controls = navigation ? `
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-outline-dark mg-prev">Photo précédente</button>
+          <button type="button" class="btn btn-outline-dark mg-next">Photo suivante</button>
+        </div>` : "";
+      gallery.append(`
+        <div class="modal fade" id="${lightboxId}" tabindex="-1"
+          aria-labelledby="${lightboxId}-title" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+              <div class="modal-header">
+                <p class="modal-title h5" id="${lightboxId}-title">Photographie du portfolio</p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+              </div>
+              <div class="modal-body">
+                <img class="lightboxImage img-fluid" alt="">
+                <p class="lightbox-announcement visually-hidden" aria-live="polite"></p>
+              </div>
+              ${controls}
+            </div>
+          </div>
+        </div>`);
     },
     showItemTags(gallery, position, tags) {
-      var tagItems =
-        '<li class="nav-item"><span class="nav-link active active-tag"  data-images-toggle="all">Tous</span></li>';
-      $.each(tags, function(index, value) {
-        tagItems += `<li class="nav-item active">
-                <span class="nav-link"  data-images-toggle="${value}">${value}</span></li>`;
-      });
-      var tagsRow = `<ul class="my-4 tags-bar nav nav-pills">${tagItems}</ul>`;
+      const tagsRow = $('<ul class="my-4 tags-bar nav nav-pills" aria-label="Filtres du portfolio"></ul>');
+      const filters = [["all", "Tous"], ...tags.map(tag => [tag, tag])];
+      for (const [value, label] of filters) {
+        const selected = value === "all";
+        const button = $("<button>", {
+          type: "button",
+          class: "nav-link",
+          "data-images-toggle": value,
+          "aria-pressed": String(selected),
+          text: label
+        }).toggleClass("active active-tag", selected);
+        tagsRow.append($('<li class="nav-item"></li>').append(button));
+      }
 
       if (position === "bottom") {
         gallery.append(tagsRow);
@@ -181,8 +196,8 @@
         return;
       }
       const gallery = $(this).closest(".gallery");
-      gallery.find(".active-tag").removeClass("active active-tag");
-      $(this).addClass("active active-tag");
+      gallery.find(".active-tag").removeClass("active active-tag").attr("aria-pressed", "false");
+      $(this).addClass("active active-tag").attr("aria-pressed", "true");
 
       const tag = $(this).data("images-toggle");
 

@@ -30,6 +30,7 @@
 	<script defer src="./assets/scripts.js"></script>
 </head>
 <body>
+<a class="skip-link visually-hidden-focusable" href="#contenu">Aller au contenu</a>
 <header class="top-header">
 	<h1 class="name">Nina Carducci</h1>
 	<nav class="nav" aria-label="Navigation principale">
@@ -38,20 +39,20 @@
 			<li><a href="#gallery">Galerie</a></li>
 			<li><a href="#services">Service</a></li>
 			<li><a href="#contact">Contact</a></li>
-			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank"><img src="assets/images/instagram.png" alt="Instagram de Nina Carducci" width="20" height="20"></a></li>
+			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank" rel="noopener noreferrer"><img src="assets/images/instagram.png" alt="Instagram de Nina Carducci" width="20" height="20"></a></li>
 		</ul>
 	</nav>
 </header>
-<main id="contenu">
+<main id="contenu" tabindex="-1">
 	<div id="header">
 
-		<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+		<div id="carouselExampleIndicators" class="carousel slide" role="region" aria-roledescription="carrousel" aria-label="Sélection de photographies">
 			<div class="carousel-indicators">
-				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Afficher la photo 1 sur 3"></button>
+				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Afficher la photo 2 sur 3"></button>
+				<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Afficher la photo 3 sur 3"></button>
 			</div>
-			<div class="carousel-inner">
+			<div class="carousel-inner" aria-live="polite">
 				<div class="carousel-item active">
 					<img src="./assets/images/slider/passage-pieton-1440.webp" alt="Une personne traverse un passage piéton photographié en plongée" class="d-block w-100"
 						srcset="./assets/images/slider/passage-pieton-640.webp 640w, ./assets/images/slider/passage-pieton-1024.webp 1024w, ./assets/images/slider/passage-pieton-1440.webp 1440w, ./assets/images/slider/passage-pieton-1920.webp 1920w"
@@ -71,13 +72,11 @@
 						width="1440" height="666" loading="lazy" fetchpriority="low" decoding="async">
 				</div>
 			</div>
-			<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+			<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev" aria-label="Photo précédente">
 				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-				<span class="visually-hidden">Previous</span>
 			</button>
-			<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+			<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next" aria-label="Photo suivante">
 				<span class="carousel-control-next-icon" aria-hidden="true"></span>
-				<span class="visually-hidden">Next</span>
 			</button>
 		</div>
 	</div>
@@ -98,7 +97,7 @@
 	<section id="gallery" aria-labelledby="gallery-title">
 		<h2 class="h3 title" id="gallery-title">Portfolio</h2>
 		<div class="container py-3">
-			<div class="gallery" style="display: none">
+			<div class="gallery">
 				<img data-gallery-tag="Concert" class="gallery-item" src="./assets/images/gallery/concerts/salle-concert-400.webp" alt="Le public lève les bras devant une scène éclairée en orange"
 					srcset="./assets/images/gallery/concerts/salle-concert-400.webp 400w, ./assets/images/gallery/concerts/salle-concert-800.webp 800w"
 					sizes="(min-width: 1400px) 424px, (min-width: 1200px) 364px, (min-width: 992px) 304px, (min-width: 768px) 224px, (min-width: 576px) 254px, calc(100vw - 40px)"
@@ -229,12 +228,12 @@
 						</span>
 					</p>
 				</div>
-				<form action="" method="post">
-					<label>Nom</label>
-					<input type="text" name="nom" id="nom">
-					<label>Email</label>
-					<input type="email" name="email" id="email">
-					<label>Message</label>
+				<form method="post">
+					<label for="nom">Nom</label>
+					<input type="text" name="nom" id="nom" autocomplete="name">
+					<label for="email">Email</label>
+					<input type="email" name="email" id="email" autocomplete="email">
+					<label for="message">Message</label>
 					<textarea name="message" id="message" cols="30" rows="10"></textarea>
 					<input type="submit" value="Envoyer"/>
 				</form>

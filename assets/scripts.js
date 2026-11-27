@@ -1,4 +1,5 @@
 $(document).ready(function() {
+    bootstrap.Carousel.getOrCreateInstance(document.getElementById('carouselExampleIndicators'));
     $('.gallery').mauGallery({
         columns: {
             xs: 1,
